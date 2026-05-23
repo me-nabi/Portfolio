@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Md Ehtasham Nabi — AI Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/sections.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="logo">
+            <span class="name">Nabi</span><span class="method">.portfolio()</span>
+        </div>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#stack">stack</a></li>
+            <li><a href="#training">experience</a></li>
+            <li><a href="#inference">projects</a></li>
+            <li><a href="#persona">persona</a></li>
+            <li><a href="#deploy_me" class="cta-btn">Deploy.sh</a></li>
+        </ul>
+        <div class="hamburger" id="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero visible">
+        <div class="hero-main-content">
+            <div class="status-bar">
+                <span class="status-dot"></span>
+                <span>status: 200 OK | online</span>
+            </div>
+            <h1 class="hero-headline">Md Ehtasham Nabi<br><span class="highlight">AI Engineer</span></h1>
+            <p class="hero-description">I build automated pipelines and backend systems that turn chaos into clean, structured data. From concept to deployment, I architect solutions that scale and perform under pressure.</p>
+            <div class="extract-cta-row">
+                <button class="hero-btn-primary"
+                    onclick="document.getElementById('inference').scrollIntoView({behavior:'smooth'})">
+                    View Projects
+                </button>
+                <button class="hero-btn-secondary"
+                    onclick="document.getElementById('deploy_me').scrollIntoView({behavior:'smooth'})">
+                    &gt;_ Execute: Contact.py
+                </button>
+            </div>
+        </div>
+        <div class="hero-extracted-wrapper">
+            <div id="extracted-panel">
+
+                <div id="extract-header">
+                    <span id="extract-status-dot"></span>
+                    <span id="extract-header-text">// awaiting_scan...</span>
+                </div>
+
+                <div class="extract-block" id="exb-name" style="opacity:0">
+                    <div class="extract-source-tag">extracted: name_field</div>
+                    <h1 class="extract-name"></h1>
+                </div>
+
+                <div class="extract-block" id="exb-role" style="opacity:0">
+                    <div class="extract-source-tag">extracted: role_field</div>
+                    <div class="extract-role">
+                        <span class="extract-role-text"></span>
+                        <span class="extract-cursor">▋</span>
+                    </div>
+                </div>
+
+                <div class="extract-block" id="exb-skills" style="opacity:0">
+                    <div class="extract-source-tag">extracted: skills[]</div>
+                    <div class="extract-skills-list" id="extract-skills-list"></div>
+                </div>
+
+                <div class="extract-block" id="exb-exp" style="opacity:0">
+                    <div class="extract-source-tag">extracted: education[]</div>
+                    <div class="extract-exp-title"></div>
+                    <div class="extract-exp-company"></div>
+                    <div class="extract-exp-date"></div>
+                </div>
+
+                <div class="extract-block" id="exb-score" style="opacity:0">
+                    <div class="extract-source-tag">analysis: complete</div>
+                    <div class="extract-score-line">
+                        <span class="score-label">match_confidence:</span>
+                        <span class="score-bar-wrap">
+                            <span class="score-bar-fill" id="score-bar-fill"></span>
+                        </span>
+                        <span class="score-pct" id="score-pct">0%</span>
+                    </div>
+                    <div class="extract-contact-icons">
+                        <a href="mailto:menabi2004@gmail.com" target="_blank" rel="noopener noreferrer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="M2 8l10 6 10-6"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/md-ehtasham-nabi-609088259/" target="_blank" rel="noopener noreferrer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                                <rect x="2" y="9" width="4" height="12"/>
+                                <circle cx="4" cy="4" r="2"/>
+                            </svg>
+                        </a>
+                        <a href="https://github.com/me-nabi/" target="_blank" rel="noopener noreferrer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                            </svg>
+                        </a>
+                        <span class="extract-location-inline">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                                <circle cx="12" cy="10" r="3"/>
+                            </svg>
+                            <span>Bengaluru, Karnataka</span>
+                        </span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div id="hero-canvas"></div>
+
+        <div id="card-overlay" style="position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:25;">
+            <div id="card-contact-icons" style="position:absolute;display:flex;gap:8px;pointer-events:auto;">
+                <a href="https://github.com/YOUR_USERNAME" target="_blank" class="card-icon-link" title="GitHub">GH</a>
+                <a href="https://linkedin.com/in/YOUR_PROFILE" target="_blank" class="card-icon-link" title="LinkedIn">in</a>
+                <a href="mailto:your@email.com" class="card-icon-link" title="Email">@</a>
+            </div>
+
+            <div id="card-popup-layer" style="position:absolute;pointer-events:none;">
+                <div class="card-face-popup orange" id="cpop1">ai_engineer: detected</div>
+                <div class="card-face-popup orange" id="cpop2">llm_pipeline: verified</div>
+                <div class="card-face-popup green" id="cpop3">rag_system: active ⚡</div>
+                <div class="card-face-popup amber" id="cpop4">fine_tuning: expert ✓</div>
+            </div>
+        </div>
+
+        <div id="hero-bottom-bar">
+            <div id="ocr-status-bar">
+                <div id="ocr-status-inner">
+                    <span id="ocr-prompt" style="color:#22c55e;">&gt;</span>
+                    <span id="ocr-text"> Initializing scanner...</span>
+                    <span id="ocr-progress" style="display:none;">
+                        <span id="ocr-bar"></span>
+                        <span id="ocr-pct">0%</span>
+                    </span>
+                </div>
+            </div>
+            <div id="card-download-btn-overlay">
+                <a href="https://drive.google.com/uc?export=download&id=1ioJuNaambjig3OG6qkw1GST4qTcvruBM" download="Md_Ehtasham_Nabi_Resume.pdf" id="card-dl-btn">
+                    ⬇ resume.pdf
+                </a>
+            </div>
+        </div>
+        <svg id="connector-lines" style="position:fixed;top:0;left:0;width:100vw;height:100vh;pointer-events:none;z-index:15;overflow:visible;"></svg>
+    </section>
+
+    <!-- Training Runs (Experience) -->
+    <section id="training" class="section">
+        <div class="section-inner">
+            <div class="section-header-row">
+                <h2 class="section-title">
+                    <span class="section-num">01.</span> training_runs
+                </h2>
+                <span class="section-comment">// git log — career history as model training epochs</span>
+            </div>
+
+            <div class="timeline-container">
+                
+                <!-- EPOCH 03 -->
+                <div class="epoch-row">
+                    <div class="epoch-label">
+                        <span class="epoch-tag">EPOCH 03</span>
+                        <div class="epoch-line"></div>
+                    </div>
+                    <div class="epoch-card current" onclick="toggleEpoch(this)">
+                        <div class="epoch-card-header">
+                            <div class="epoch-card-title">
+                                <h3 class="epoch-role">AI Engineer Intern <span class="active-badge">● ACTIVE</span></h3>
+                                <span class="epoch-company">@ ROOTZ TECH SOLUTIONS PRIVATE LIMITED</span>
+                                <span class="epoch-date">batch: Jan 2026 → Present <span class='commit-hash'>#f2a3c1d</span></span>
+                                <span class="epoch-location">📍 Bengaluru, KA</span>
+                            </div>
+                            <div class="epoch-arrow">▶</div>
+                        </div>
+                        <div class="epoch-card-body">
+                            <div class="epoch-details">
+                                <p class="epoch-comment">// what I trained on:</p>
+                                <ul class="epoch-bullets">
+                                    <li>> Built and deployed three end-to-end AI-based OCR pipelines to extract structured data (policy numbers, client identifiers, and document metadata) from insurance cards and scanned documents</li>
+                                    <li>> Optimized OCR models and AWS infrastructure for scalable, production-ready deployment, balancing accuracy, performance, and cost efficiency</li>
+                                    <li>> Developing a multi-tenant WhatsApp Business API (WABA) integration to automate lead capture, conversation workflows, CRM synchronization, and scheduled follow-ups at scale</li>
+                                </ul>
+                                <div class="epoch-tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">OCR</span>
+                                    <span class="tag">AWS</span>
+                                    <span class="tag">WhatsApp API</span>
+                                    <span class="tag">AI Pipelines</span>
+                                </div>
+                                <div class="epoch-metric">
+                                    <span class="metric-label">loss_reduction:</span>
+                                    <span class="metric-value">"OCR accuracy → production grade"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EPOCH 02 -->
+                <div class="epoch-row">
+                    <div class="epoch-label">
+                        <span class="epoch-tag">EPOCH 02</span>
+                        <div class="epoch-line"></div>
+                    </div>
+                    <div class="epoch-card" onclick="toggleEpoch(this)">
+                        <div class="epoch-card-header">
+                            <div class="epoch-card-title">
+                                <h3 class="epoch-role">Mission Planning and Operation Group Intern</h3>
+                                <span class="epoch-company">@ URSC, Indian Space Research Organisation (ISRO)</span>
+                                <span class="epoch-date">batch: April 2025 - May 2025 <span class='commit-hash'>#b8e4a2f</span></span>
+                            </div>
+                            <div class="epoch-arrow">▶</div>
+                        </div>
+                        <div class="epoch-card-body">
+                            <div class="epoch-details">
+                                <p class="epoch-comment">// what I trained on:</p>
+                                <ul class="epoch-bullets">
+                                    <li>> Designed and implemented a structured response generation system using Python and open-source NLP frameworks to streamline the retrieval of satellite telemetry data, enhancing mission planning efficiency by 30%</li>
+                                    <li>> Utilized Docker to containerize the application, ensuring 100% deployment consistency across environments and improving scalability for future satellite missions</li>
+                                </ul>
+                                <div class="epoch-tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">NLP</span>
+                                    <span class="tag">Docker</span>
+                                    <span class="tag">Satellite Telemetry</span>
+                                </div>
+                                <div class="epoch-metric">
+                                    <span class="metric-label">loss_reduction:</span>
+                                    <span class="metric-value">"ISRO-grade systems exposure ✓"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EPOCH 01 -->
+                <div class="epoch-row">
+                    <div class="epoch-label">
+                        <span class="epoch-tag">EPOCH 01</span>
+                        <div class="epoch-line"></div>
+                    </div>
+                    <div class="epoch-card" onclick="toggleEpoch(this)">
+                        <div class="epoch-card-header">
+                            <div class="epoch-card-title">
+                                <h3 class="epoch-role">Learning Phase</h3>
+                                <span class="epoch-company">Self-directed</span>
+                                <span class="epoch-date">batch: 2022 <span class='commit-hash'>#c9d1e0a</span></span>
+                            </div>
+                            <div class="epoch-arrow">▶</div>
+                        </div>
+                        <div class="epoch-card-body">
+                            <div class="epoch-details">
+                                <p class="epoch-comment">// what I trained on:</p>
+                                <ul class="epoch-bullets">
+                                    <li>> Self-directed deep learning and NLP curriculum</li>
+                                    <li>> Built first GPT-powered application from scratch</li>
+                                    <li>> Studied transformer architectures and prompt engineering</li>
+                                </ul>
+                                <div class="epoch-tags">
+                                    <span class="tag">Python</span>
+                                    <span class="tag">PyTorch</span>
+                                    <span class="tag">OpenAI API</span>
+                                </div>
+                                <div class="epoch-metric">
+                                    <span class="metric-label">loss_reduction:</span>
+                                    <span class="metric-value">"Foundation: complete ✓"</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Inference Outputs (Projects) -->
+    <section id="inference" class="section">
+        <div class="section-inner">
+            <div class="section-header-row">
+                <h2 class="section-title">
+                    <span class="section-num">02.</span> inference_outputs
+                </h2>
+                <span class="section-comment">// what the model produced — projects in production</span>
+            </div>
+
+            <!-- Live state indicator -->
+            <div class="projects-state-bar">
+                <span class="state-dot"></span>
+                <span id="projects-state-text">// showing: featured_runs[2]</span>
+                <span class="state-hint">// press M to toggle</span>
+            </div>
+
+            <!-- PROJECT CONTAINER — classes toggle on this -->
+            <div id="projects-container" class="projects-featured-mode">
+
+                <!-- ══ FEATURED CARD 1 ══ -->
+                <div class="project-item" data-index="0">
+                    <!-- FEATURED VERSION (shown in featured mode) -->
+                    <div class="case-card-inner">
+                        <div class="case-left">
+                            <div class="case-meta">
+                                <span class="status-badge deployed">PATENT FILED</span>
+                            </div>
+                            <h3 class="case-title">Project ARIA — Autonomous Robotic Integration for Automation</h3>
+                            <div class="case-tags">
+                                <span class="ctag">Python</span>
+                                <span class="ctag">OpenCV</span>
+                                <span class="ctag">Whisper</span>
+                                <span class="ctag">OpenAI API</span>
+                                <span class="ctag">ROS2</span>
+                                <span class="ctag">ArUco</span>
+                            </div>
+                            <a href="https://project-aria.vercel.app/" 
+                               target="_blank"
+                               class="case-github-link"
+                               onclick="event.stopPropagation()">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                                <span>view project ↗</span>
+                            </a>
+                            <span class="case-watermark">01</span>
+                        </div>
+                        <div class="case-right">
+                            <div class="case-block">
+                                <span class="case-label problem">THE PROBLEM</span>
+                                <p>Traditional robotic systems depend heavily on manual control and lack natural human interaction, making them difficult to deploy in real-world environments.</p>
+                            </div>
+                            <div class="case-block">
+                                <span class="case-label approach">THE APPROACH</span>
+                                <p>Built a CV pipeline using OpenCV and ArUco markers for real-time object detection and navigation. Integrated Whisper Small for voice interaction in 22 Indian languages and a GPT-based command execution workflow for natural language instructions.</p>
+                            </div>
+                            <div class="case-block">
+                                <span class="case-label result">THE RESULT</span>
+                                <p class="result-text">85% autonomous task completion. 90% object detection accuracy. 70% reduction in manual controller usage. Submitted for patent filing.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- COMPACT VERSION (shown in grid mode) -->
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">Project ARIA</span>
+                                <span class="status-badge deployed small">PATENT FILED</span>
+                            </div>
+                            <p class="compact-desc">Autonomous robotic assistant with CV, voice in 22 Indian languages, and GPT-based command execution.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">Python</span>
+                                <span class="ctag">OpenCV</span>
+                                <span class="ctag">Whisper</span>
+                                <span class="ctag">ROS2</span>
+                                <span class="ctag">ArUco</span>
+                                <span class="ctag">OpenAI</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://project-aria.vercel.app/" 
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View Live Demo">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                        <polyline points="15 3 21 3 21 9"/>
+                                        <line x1="10" y1="14" x2="21" y2="3"/>
+                                    </svg>
+                                    <span>view project</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://project-aria.vercel.app/"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13" height="13">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                        <polyline points="15 3 21 3 21 9"/>
+                                        <line x1="10" y1="14" x2="21" y2="3"/>
+                                    </svg>
+                                    View Project ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Robotic systems relying on manual control with no natural language or autonomous task capability.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">CV pipeline with OpenCV + ArUco markers, Whisper for 22-language voice input, GPT command execution.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">85% autonomous task completion. 90% object detection. 70% less manual control. Patent filed.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══ FEATURED CARD 2 ══ -->
+                <div class="project-item" data-index="1">
+                    <div class="case-card-inner">
+                        <div class="case-left">
+                            <div class="case-meta">
+                                <span class="status-badge deployed">DEPLOYED</span>
+                            </div>
+                            <h3 class="case-title">Legal AI Navigator (LegalInspect)</h3>
+                            <div class="case-tags">
+                                <span class="ctag">Python</span>
+                                <span class="ctag">FastAPI</span>
+                                <span class="ctag">Streamlit</span>
+                                <span class="ctag">Gemini API</span>
+                                <span class="ctag">RAG</span>
+                                <span class="ctag">PyMuPDF</span>
+                            </div>
+                            <a href="https://github.com/me-nabi/PageIndex-Vectorless-RAG-for-Legal-Contract-Analysis"
+                               target="_blank"
+                               class="case-github-link"
+                               onclick="event.stopPropagation()">
+                                <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                    <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                </svg>
+                                <span>github ↗</span>
+                            </a>
+                            <span class="case-watermark">02</span>
+                        </div>
+                        <div class="case-right">
+                            <div class="case-block">
+                                <span class="case-label problem">THE PROBLEM</span>
+                                <p>Legal documents are too complex to query accurately — traditional RAG shreds them into unstructured chunks, destroying hierarchical context and making precise citation impossible.</p>
+                            </div>
+                            <div class="case-block">
+                                <span class="case-label approach">THE APPROACH</span>
+                                <p>Built a Vectorless RAG platform using a custom PageIndex architecture that maps legal documents into a hierarchical JSON tree (Sections, Clauses, Definitions) with exact page numbers — enabling reasoning-based retrieval instead of vector similarity.</p>
+                            </div>
+                            <div class="case-block">
+                                <span class="case-label result">THE RESULT</span>
+                                <p class="result-text">100% accurate page citations. Full structural context preserved. AI answers backed by exact clause + page references.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">Legal AI Navigator</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">Vectorless RAG with PageIndex architecture for legal documents. 100% accurate page citations.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">Python</span>
+                                <span class="ctag">FastAPI</span>
+                                <span class="ctag">Gemini API</span>
+                                <span class="ctag">RAG</span>
+                                <span class="ctag">Streamlit</span>
+                                <span class="ctag">PyMuPDF</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/PageIndex-Vectorless-RAG-for-Legal-Contract-Analysis"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/PageIndex-Vectorless-RAG-for-Legal-Contract-Analysis"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Traditional RAG destroys legal document structure, making accurate clause-level citation impossible.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">Vectorless RAG with PageIndex — a hierarchical JSON tree mapping every clause to exact page numbers for reasoning-based retrieval.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">100% accurate page citations. Full structural context preserved. AI answers with exact clause references.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ══ COMPACT-ONLY CARDS (hidden in featured mode) ══ -->
+                
+                <div class="project-item compact-only" data-index="2">
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">DocVision AI</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">AI-powered document intelligence — query PDFs via natural language for text answers and visual diagram extraction.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">Python</span>
+                                <span class="ctag">VectorDB</span>
+                                <span class="ctag">Embeddings</span>
+                                <span class="ctag">RAG</span>
+                                <span class="ctag">Diagrams</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/DocVision-AI/blob/main/README.md"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/DocVision-AI/blob/main/README.md"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Searching large PDFs for both textual answers and visual references is slow — traditional systems lack semantic understanding and intent-aware retrieval.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">Built an end-to-end RAG pipeline with intent classification — routes queries to either semantic text retrieval or direct diagram extraction from the PDF.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">Faster, accurate retrieval of both text and visuals. Semantic search + diagram extraction from complex documents.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item compact-only" data-index="3">
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">Mail-Buddy</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">AI Chrome Extension for Gmail — generates context-aware email replies in professional, casual, and formal tones, directly inside the compose window.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">Chrome Ext</span>
+                                <span class="ctag">Gemini API</span>
+                                <span class="ctag">Prompt Eng</span>
+                                <span class="ctag">Gmail API</span>
+                                <span class="ctag">Web Scrape</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/Email_AI_Assistance"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/Email_AI_Assistance"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Manual email drafting is repetitive and slow — existing AI tools require external platforms or backend-heavy setups, breaking the native Gmail workflow.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">Chrome Extension that detects Gmail compose windows, extracts thread context, and uses the Gemini API to generate tone-specific replies (professional, casual, formal) — no backend required.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">Context-aware replies generated instantly inside Gmail. Customizable tone, seamless UX, zero external setup.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item compact-only" data-index="4">
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">MediScan AI</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">AI-powered health card processing — automated OCR extraction, front/back matching, and policy validation with PDF generation.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">FastAPI</span>
+                                <span class="ctag">Streamlit</span>
+                                <span class="ctag">OpenCV</span>
+                                <span class="ctag">Tesseract</span>
+                                <span class="ctag">LayoutParser</span>
+                                <span class="ctag">PyMuPDF</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/health-card-Scanning-using-OCR#health-card-ai-system"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/health-card-Scanning-using-OCR#health-card-ai-system"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Manual health card processing is slow and error-prone — handling large volumes with front/back matching, OCR extraction, and policy verification is inefficient.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">LayoutParser detection with OpenCV fallback, Tesseract OCR preprocessing, automatic front/back pairing logic, policy validation against database, and structured PDF generation via FastAPI/Streamlit.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">End-to-end automated health card processing. Reliable OCR extraction, automatic card matching, real-time validation workflows.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item compact-only" data-index="5">
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">Student DBMS</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">Web-based student database management with CRUD operations — centralized system for adding, updating, and managing student records.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">PHP</span>
+                                <span class="ctag">MySQL</span>
+                                <span class="ctag">HTML</span>
+                                <span class="ctag">CSS</span>
+                                <span class="ctag">CRUD</span>
+                                <span class="ctag">phpMyAdmin</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/STUDENT-DBMS"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/STUDENT-DBMS"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Managing student records manually is inefficient and error-prone — handling updates, deletions, and large amounts of student information requires a centralized system.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">PHP + MySQL CRUD-based database operations with HTML/CSS frontend interface. Deployed on XAMPP with phpMyAdmin for structured data storage and management.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">Centralized database-driven system for student records. Improved data accessibility and reduced manual handling effort.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-item compact-only" data-index="6">
+                    <div class="compact-card-inner flip-card" onclick="scanAndFlip(this)">
+                        <!-- FRONT FACE -->
+                        <div class="flip-front">
+                            <div class="compact-top">
+                                <span class="compact-title">PathFlow AI</span>
+                                <span class="status-badge deployed small">DEPLOYED</span>
+                            </div>
+                            <p class="compact-desc">Full-stack path planning platform for autonomous robots — boustrophedon coverage algorithm with real-time trajectory visualization and replay.</p>
+                            <div class="compact-tags">
+                                <span class="ctag">FastAPI</span>
+                                <span class="ctag">SQLAlchemy</span>
+                                <span class="ctag">SQLite</span>
+                                <span class="ctag">JavaScript</span>
+                                <span class="ctag">HTML5 Canvas</span>
+                                <span class="ctag">Path Planning</span>
+                            </div>
+                            <div class="flip-front-footer">
+                                <div class="flip-hint">// click to inspect ▶</div>
+                                <a href="https://github.com/me-nabi/Full-Stack-Path-Planning-Application"
+                                   target="_blank"
+                                   class="card-github-link front-github"
+                                   onclick="event.stopPropagation()"
+                                   title="View on GitHub">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="14" height="14">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    <span>github</span>
+                                </a>
+                            </div>
+                        </div>
+                        <!-- BACK FACE -->
+                        <div class="flip-back">
+                            <div class="flip-back-header">
+                                <div class="flip-hint back-hint">// click to close ◀</div>
+                                <a href="https://github.com/me-nabi/Full-Stack-Path-Planning-Application"
+                                   target="_blank"
+                                   class="card-github-link back-github"
+                                   onclick="event.stopPropagation()">
+                                    <svg class="gh-icon" viewBox="0 0 24 24" fill="currentColor" width="13" height="13">
+                                        <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                                    </svg>
+                                    View on GitHub ↗
+                                </a>
+                            </div>
+                            <div class="flip-back-label problem-label">THE PROBLEM</div>
+                            <p class="flip-back-text">Autonomous robots need efficient area coverage in obstacle-rich environments without collisions or missed regions — critical for cleaning, warehouses, agriculture, and industrial inspection.</p>
+                            <div class="flip-back-label approach-label">THE APPROACH</div>
+                            <p class="flip-back-text">Boustrophedon-inspired coverage algorithm, FastAPI backend for path computation, SQLite/SQLAlchemy for trajectory storage, HTML5 Canvas for real-time simulation, REST APIs for saving and replaying paths.</p>
+                            <div class="flip-back-label result-label">THE RESULT</div>
+                            <p class="flip-back-result">Sub-10ms path generation. Smooth real-time simulation. Complete area coverage with efficient obstacle avoidance.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- end #projects-container -->
+
+            <!-- TOGGLE BUTTON -->
+            <div class="projects-toggle-wrap">
+                <button id="projects-toggle-btn" onclick="toggleProjectsView()">
+                    <span class="toggle-prompt">>_</span>
+                    <span id="toggle-btn-text">load_more_outputs()</span>
+                </button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Core Arsenal / Dependencies -->
+    <section id="stack" class="section">
+        <div class="section-inner">
+            <div class="section-header-row">
+                <h2 class="section-title">
+                    <span class="section-num">03.</span> model.dependencies
+                </h2>
+                <span class="section-comment">// pip freeze — verified and battle-tested</span>
+            </div>
+
+            <div class="deps-layout">
+
+                <!-- LEFT: Terminal install animation -->
+                <div class="deps-terminal">
+                    <div class="deps-terminal-bar">
+                        <span class="term-dot red"></span>
+                        <span class="term-dot yellow"></span>
+                        <span class="term-dot green"></span>
+                        <span class="term-title">nabi@system: ~/model</span>
+                    </div>
+                    <div class="deps-terminal-body" id="deps-terminal-body">
+                        <!-- Lines injected by JS -->
+                    </div>
+                </div>
+
+                <!-- RIGHT: Config panels -->
+                <div class="deps-config">
+
+                    <!-- Config file header -->
+                    <div class="config-file-header">
+                        <span class="config-filename">requirements.nabi.txt</span>
+                        <span class="config-version">v2.4.1</span>
+                    </div>
+
+                    <!-- Group 1 -->
+                    <div class="config-group">
+                        <div class="config-group-label"># [programming_languages]</div>
+                        <div class="skill-row" data-skill="Python" data-pct="94" data-ver=">=3.10" data-projects="All Projects"></div>
+                        <div class="skill-row" data-skill="Java" data-pct="72" data-ver=">=17"></div>
+                        <div class="skill-row" data-skill="C++" data-pct="68" data-ver=">=17"></div>
+                        <div class="skill-row" data-skill="SQL" data-pct="80" data-ver=">=1.0"></div>
+                    </div>
+
+                    <!-- Group 2 -->
+                    <div class="config-group">
+                        <div class="config-group-label"># [nlp_and_generative_ai]</div>
+                        <div class="skill-row" data-skill="LangChain / LangGraph" data-pct="90" data-ver=">=0.1.0" data-projects="RAG System, WhatsApp Agent"></div>
+                        <div class="skill-row" data-skill="RAG & Vector Search" data-pct="91" data-ver=">=2.0" data-projects="RAG System, OCR Pipeline"></div>
+                        <div class="skill-row" data-skill="LLM App Development" data-pct="88" data-ver="latest" data-projects="RAG System, Fine-tuning"></div>
+                        <div class="skill-row" data-skill="Embeddings & Chunking" data-pct="86" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Text Preprocessing" data-pct="89" data-ver=">=1.0"></div>
+                    </div>
+
+                    <!-- Group 3 -->
+                    <div class="config-group">
+                        <div class="config-group-label"># [machine_learning_and_ai]</div>
+                        <div class="skill-row" data-skill="Supervised Learning" data-pct="84" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Neural Networks" data-pct="82" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Deep Learning" data-pct="80" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Transformer Architecture" data-pct="83" data-ver=">=1.0"></div>
+                    </div>
+
+                    <!-- Group 4 -->
+                    <div class="config-group">
+                        <div class="config-group-label"># [computer_vision_and_data]</div>
+                        <div class="skill-row" data-skill="OCR Pipelines (Tesseract/DocTR)" data-pct="92" data-ver=">=1.0" data-projects="OCR Pipeline, ISRO Project"></div>
+                        <div class="skill-row" data-skill="Image Preprocessing" data-pct="85" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Pandas & NumPy" data-pct="88" data-ver=">=2.0"></div>
+                        <div class="skill-row" data-skill="FAISS / Chroma" data-pct="87" data-ver=">=0.4"></div>
+                        <div class="skill-row" data-skill="Structured Data Extraction" data-pct="93" data-ver=">=1.0"></div>
+                    </div>
+
+                    <!-- Group 5 -->
+                    <div class="config-group">
+                        <div class="config-group-label"># [backend_and_system_dev]</div>
+                        <div class="skill-row" data-skill="RESTful APIs" data-pct="88" data-ver=">=1.0" data-projects="RAG System, WhatsApp Agent"></div>
+                        <div class="skill-row" data-skill="AI Pipeline Design" data-pct="90" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Cloud Fundamentals" data-pct="78" data-ver=">=1.0"></div>
+                        <div class="skill-row" data-skill="Containerization" data-pct="74" data-ver=">=1.0"></div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Beyond The Code -->
+    <section id="persona" class="section">
+        <div class="section-inner">
+
+            <div class="section-header-row">
+                <h2 class="section-title">
+                    <span class="section-num">04.</span> eval_metrics
+                </h2>
+                <span class="section-comment">
+                    // verified achievements — runtime credentials
+                </span>
+            </div>
+
+            <p class="tier-label">// hackathons_and_wins[]</p>
+            <p class="tier-label tier-sublabel">
+                // featured_wins[] — top performance
+            </p>
+
+            <div class="achievements-list">
+
+                <div class="achievement-card">
+                    <div class="achievement-left">
+                        <div class="achievement-rank">01</div>
+                        <div class="achievement-trophy">🏆</div>
+                    </div>
+                    <div class="achievement-body">
+                        <div class="achievement-top-row">
+                            <span class="achievement-name">
+                                [Hackathon / Competition Name]
+                            </span>
+                            <span class="achievement-badge gold">
+                                1st Place
+                            </span>
+                            <span class="achievement-year">2024</span>
+                        </div>
+                        <div class="achievement-org">
+                            // organized by: [Organization Name]
+                            &nbsp;·&nbsp; team: [Solo / Team Name]
+                        </div>
+                        <p class="achievement-desc">
+                            "[One line: what you built or why you won]"
+                        </p>
+                        <div class="achievement-tags">
+                            <span class="ctag">[Tech]</span>
+                            <span class="ctag">[Tech]</span>
+                        </div>
+                    </div>
+                    <div class="achievement-photo">
+                        <div class="photo-placeholder">
+                            <span style="font-size:1.5rem;">📷</span>
+                            <span class="photo-hint">// photo</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievement-card">
+                    <div class="achievement-left">
+                        <div class="achievement-rank">02</div>
+                        <div class="achievement-trophy">🥈</div>
+                    </div>
+                    <div class="achievement-body">
+                        <div class="achievement-top-row">
+                            <span class="achievement-name">
+                                [Another Hackathon / Award]
+                            </span>
+                            <span class="achievement-badge silver">
+                                Runner Up
+                            </span>
+                            <span class="achievement-year">2023</span>
+                        </div>
+                        <div class="achievement-org">
+                            // organized by: [Organization]
+                            &nbsp;·&nbsp; team: [Team Name]
+                        </div>
+                        <p class="achievement-desc">
+                            "[What you built]"
+                        </p>
+                        <div class="achievement-tags">
+                            <span class="ctag">[Tech]</span>
+                        </div>
+                    </div>
+                    <div class="achievement-photo">
+                        <div class="photo-placeholder">
+                            <span style="font-size:1.5rem;">📷</span>
+                            <span class="photo-hint">// photo</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="wins-more-wrap">
+                <button class="wins-toggle-btn" 
+                        id="wins-toggle-btn"
+                        onclick="toggleMoreWins()">
+                    <span class="toggle-prompt">>_</span>
+                    <span id="wins-toggle-text">
+                        load_all_wins()
+                    </span>
+                    <span class="wins-count-badge">+8 more</span>
+                </button>
+
+                <div id="wins-more-list" class="wins-more-list">
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">03</span>
+                        <span class="win-list-trophy">🏆</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge gold-sm">1st Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">04</span>
+                        <span class="win-list-trophy">🥈</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge silver-sm">2nd Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">05</span>
+                        <span class="win-list-trophy">🏆</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge gold-sm">1st Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">06</span>
+                        <span class="win-list-trophy">🥇</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge green-sm">Top 3</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">07</span>
+                        <span class="win-list-trophy">🏆</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge gold-sm">1st Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">08</span>
+                        <span class="win-list-trophy">🥈</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge silver-sm">2nd Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">09</span>
+                        <span class="win-list-trophy">🏆</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge gold-sm">1st Place</span>
+                    </div>
+
+                    <div class="win-list-item">
+                        <span class="win-list-rank">10</span>
+                        <span class="win-list-trophy">🥇</span>
+                        <div class="win-list-body">
+                            <span class="win-list-name">[Hackathon Name]</span>
+                            <span class="win-list-meta">
+                                [Organizer] · [Year]
+                            </span>
+                        </div>
+                        <span class="win-badge green-sm">Top 3</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <p class="tier-label" style="margin-top:3rem;">
+                // certifications[]
+            </p>
+
+            <div class="certs-grid">
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <span class="cert-icon-box">📜</span>
+                        <span class="cert-issuer">[Issuing Body]</span>
+                    </div>
+                    <div class="cert-name">[Certification Name]</div>
+                    <div class="cert-footer">
+                        <span class="cert-year">[Year]</span>
+                        <a href="#" target="_blank" class="cert-verify">
+                            verify ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <span class="cert-icon-box">📜</span>
+                        <span class="cert-issuer">[Issuing Body]</span>
+                    </div>
+                    <div class="cert-name">[Certification Name]</div>
+                    <div class="cert-footer">
+                        <span class="cert-year">[Year]</span>
+                        <a href="#" target="_blank" class="cert-verify">
+                            verify ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <span class="cert-icon-box">📜</span>
+                        <span class="cert-issuer">[Issuing Body]</span>
+                    </div>
+                    <div class="cert-name">[Certification Name]</div>
+                    <div class="cert-footer">
+                        <span class="cert-year">[Year]</span>
+                        <a href="#" target="_blank" class="cert-verify">
+                            verify ↗
+                        </a>
+                    </div>
+                </div>
+
+                <div class="cert-card">
+                    <div class="cert-header">
+                        <span class="cert-icon-box">📜</span>
+                        <span class="cert-issuer">[Issuing Body]</span>
+                    </div>
+                    <div class="cert-name">[Certification Name]</div>
+                    <div class="cert-footer">
+                        <span class="cert-year">[Year]</span>
+                        <a href="#" target="_blank" class="cert-verify">
+                            verify ↗
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="deploy_me" class="section">
+        <div class="section-inner contact-inner">
+            
+            <div class="contact-heading">
+                <h2>Ready to <span class="contact-accent">fine_tune_me()?</span></h2>
+            </div>
+
+            <div class="contact-card">
+                <div class="contact-terminal-lines">
+                    <p class="terminal-line">
+                        <span class="t-prompt">></span> 
+                        <span class="t-key">model_status:</span> 
+                        <span class="t-val">open_to_opportunities</span>
+                    </p>
+                    <p class="terminal-line">
+                        <span class="t-prompt">></span> 
+                        <span class="t-text">Whether you want to build something or just say hi — initialize below.</span>
+                    </p>
+                </div>
+
+                <div class="contact-form">
+                    <div class="form-group">
+                        <label class="form-label">const name =</label>
+                        <input type="text" class="form-input" placeholder='"Your Name"' />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">const email =</label>
+                        <input type="email" class="form-input" placeholder='"your@email.com"' />
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">const message =</label>
+                        <textarea class="form-input form-textarea" 
+                            placeholder='"I want to build something with AI..."'></textarea>
+                    </div>
+                    <button class="form-submit" onclick="handleSubmit(this)">
+                        >_ execute_send()
+                    </button>
+                </div>
+
+                <div class="contact-links">
+                    <a href="https://www.linkedin.com/in/md-ehtasham-nabi-609088259/" target="_blank" rel="noopener noreferrer" class="contact-icon-link" title="LinkedIn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                            <rect x="2" y="9" width="4" height="12"/>
+                            <circle cx="4" cy="4" r="2"/>
+                        </svg>
+                    </a>
+                    <a href="https://github.com/me-nabi/" target="_blank" rel="noopener noreferrer" class="contact-icon-link" title="GitHub">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+                        </svg>
+                    </a>
+                    <a href="mailto:menabi2004@gmail.com" class="contact-icon-link" title="Email">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="2" y="4" width="20" height="16" rx="2"/>
+                            <path d="M2 8l10 6 10-6"/>
+                        </svg>
+                    </a>
+                    <span class="contact-email-text">menabi2004@gmail.com</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Md Ehtasham Nabi. Engineered with precision and creativity.</p>
+    </footer>
+
+    <!-- AI Terminal Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggle">🤖</button>
+        <div class="ai-panel" id="aiPanel">
+            <div class="ai-header">nabi_assistant.py — ask me anything</div>
+            <div class="ai-messages" id="aiMessages">
+                <div class="ai-message">
+                    <span class="ai-prompt">&gt;</span> System initialized. How can I help you today?
+                </div>
+            </div>
+            <div class="ai-input-group">
+                <input type="text" class="ai-input" id="aiInput" placeholder="Type your question...">
+                <button class="ai-send" id="aiSend">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/hero-three.js"></script>
+    <script src="js/hero-overlay.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
