@@ -3,7 +3,7 @@
 .hero {
     display: grid;
     grid-template-columns: minmax(280px, 1fr) minmax(300px, 420px) 420px;
-    grid-template-rows: 92vh;
+    grid-template-rows: 80vh;
     align-items: center;
     position: relative;
     overflow: hidden;
@@ -26,8 +26,8 @@
 .hero-main-content {
     grid-column: 1;
     grid-row: 1;
-    padding-left: clamp(2rem, 6vw, 6rem);
-    padding-right: 1rem;
+    padding-left: clamp(1.5rem, 3vw, 3rem);
+    padding-right: 1.5rem;
     padding-top: 4vh;
     display: flex;
     flex-direction: column;
@@ -36,6 +36,8 @@
     z-index: 5;
     height: 100%;
     pointer-events: none;
+    overflow: hidden;
+    word-break: break-word;
 }
 
 .hero-main-content > * {
@@ -64,7 +66,7 @@
     grid-column: 3;
     grid-row: 1;
     width: 420px;
-    height: 92vh;
+    height: 80vh;
     position: sticky;
     top: 0;
     align-self: start;
@@ -78,6 +80,7 @@
     font-size: 0.85rem;
     color: var(--text-dim);
     animation: fadeInUp 1s ease 0.5s both;
+    white-space: nowrap;
 }
 
 .status-dot {
@@ -90,10 +93,10 @@
 
 .hero h1 {
     font-family: var(--font-heading);
-    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
     font-weight: 800;
     margin-bottom: 1rem;
-    line-height: 1.1;
+    line-height: 1.2;
     animation: fadeInUp 1s ease 0.7s both;
 }
 
@@ -103,7 +106,7 @@
 
 .hero-headline {
     font-family: var(--font-heading);
-    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-size: clamp(1.6rem, 4vw, 2.8rem);
     font-weight: 800;
     margin-bottom: 1.2rem;
     line-height: 1.1;
@@ -248,7 +251,7 @@
 
 #hero-bottom-bar {
     position: fixed;
-    top: 87vh;
+    top: 75vh;
     left: 50%;
     transform: translateX(calc(-50% + 510px));
     z-index: 100;
@@ -656,4 +659,127 @@
 .hero-btn-secondary:hover {
     border-color: #f97316;
     color: #f97316;
+}
+
+/* ── RESPONSIVE SCALING ── 
+   Scales the entire hero like a viewport zoom.
+   No reflow. No overlap. Elements keep exact positions.
+*/
+
+/* Prevent horizontal scroll on body */
+body {
+  overflow-x: hidden;
+}
+
+/* Hero never wider than viewport */
+#hero {
+  max-width: 100vw;
+}
+
+/* Scale hero proportionally below 1400px */
+/* Everything shrinks together — zero overlap possible */
+@media (max-width: 1399px) and (min-width: 769px) {
+  #hero {
+    transform-origin: top left;
+    transform: scale(calc(100vw / 1440));
+    width: 1440px;
+    overflow: visible;
+  }
+}
+
+/* ── MOBILE: below 768px ──
+   Different approach — stack vertically
+   Show canvas on top, left text below
+   Hide extracted panel (too complex for small screens)
+*/
+@media (max-width: 768px) {
+  
+  /* Reset the scale */
+  #hero {
+    transform: none !important;
+    width: 100vw !important;
+    height: auto !important;
+    min-height: 100vh;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  /* Canvas: full width, fixed height on top */
+  .canvas-wrapper,
+  #hero-canvas-container,
+  [class*="canvas"] {
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: 100% !important;
+    height: 55vw !important;
+    min-height: 240px !important;
+    max-height: 360px !important;
+    order: 1;
+  }
+
+  /* Left text: below canvas */
+  #hero-left {
+    width: 100% !important;
+    min-width: unset !important;
+    max-width: 100% !important;
+    height: auto !important;
+    padding: 1.5rem 1.5rem 1rem !important;
+    border-right: none !important;
+    order: 2;
+  }
+
+  /* Hide middle extracted panel on mobile */
+  #extracted-panel {
+    display: none !important;
+  }
+
+  /* Bottom bar: static, not JS-positioned */
+  #hero-bottom-bar {
+    position: static !important;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    margin: 0.5rem auto !important;
+    justify-content: center !important;
+    order: 3;
+    padding: 0 1rem;
+  }
+
+  /* Hide connector lines on mobile */
+  #connector-lines {
+    display: none !important;
+  }
+
+  /* Hide card overlay popups on mobile */
+  #card-overlay {
+    display: none !important;
+  }
+
+  /* Navbar: prevent wrapping */
+  nav, .navbar, #navbar {
+    padding: 0 1rem !important;
+  }
+  .nav-links,
+  [class*="nav-link"] {
+    gap: 0.5rem !important;
+    font-size: 0.7rem !important;
+  }
+}
+
+/* ── VERY SMALL MOBILE: below 480px ── */
+@media (max-width: 480px) {
+  #hero-left {
+    padding: 1rem !important;
+  }
+  .canvas-wrapper,
+  #hero-canvas-container {
+    height: 60vw !important;
+  }
+  /* Hide some nav links */
+  .nav-links a:not(:last-child):not(:first-child) {
+    display: none !important;
+  }
 }

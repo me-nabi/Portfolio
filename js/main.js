@@ -370,23 +370,30 @@ function startDepsAnimation() {
     }, 1000);
 }
 
-// ── TOGGLE MORE WINS ──
-let winsExpanded = false;
+// ── TOGGLE HACKATHONS ──
+let hackathonsExpanded = false;
 
-function toggleMoreWins() {
-    winsExpanded = !winsExpanded;
-    const list = document.getElementById('wins-more-list');
+function toggleHackathons() {
+    hackathonsExpanded = !hackathonsExpanded;
+    const container = document.getElementById('hackathons-container');
     const btnText = document.getElementById('wins-toggle-text');
-    const badge = document.querySelector('.wins-count-badge');
+    const badge = document.getElementById('wins-count-badge');
 
-    if (winsExpanded) {
-        list.classList.add('open');
+    if (hackathonsExpanded) {
+        // Switch to portrait grid
+        container.classList.remove('hackathons-landscape');
+        container.classList.add('hackathons-portrait');
         btnText.textContent = 'collapse_wins()';
         if (badge) badge.style.display = 'none';
     } else {
-        list.classList.remove('open');
+        // Switch back to landscape
+        container.classList.remove('hackathons-portrait');
+        container.classList.add('hackathons-landscape');
         btnText.textContent = 'load_all_wins()';
-        if (badge) badge.style.display = '';
+        if (badge) {
+            badge.style.display = '';
+            badge.textContent = '+8 more';
+        }
     }
 }
 
