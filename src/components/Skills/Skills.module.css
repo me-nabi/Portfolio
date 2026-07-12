@@ -240,4 +240,9 @@
     .skillUsage {
         white-space: normal;
     }
+    /* The "# usage" column label has no column to head on a phone (usage is
+       printed under each package), and it collided with the filename. */
+    .configVersion {
+        display: none;
+    }
 }

@@ -172,7 +172,37 @@
         transform: translateX(0);
     }
 
+    /* The links were 19px tall — well under the 44px minimum touch target, so
+       they were fiddly to hit. Pad them out; the menu has room to spare. */
+    .navLinks li {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
+    .navLinks a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 1.5rem;
+        font-size: 1.05rem;
+    }
+
+    .navLinks {
+        gap: 0.5rem;
+    }
+
+    .resumeBtn {
+        min-height: 48px;
+        font-size: 1rem;
+    }
+
     .hamburger {
         display: flex;
+        min-width: 44px;
+        min-height: 44px;
+        align-items: center;
+        justify-content: center;
     }
 }

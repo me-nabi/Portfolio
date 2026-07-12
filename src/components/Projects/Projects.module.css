@@ -550,3 +550,14 @@
 .projectsToggleBtn:hover .togglePrompt {
     color: #000;
 }
+
+@media (max-width: 768px) {
+    /* "press M to toggle" is meaningless on a phone — there is no keyboard.
+       The load_more_outputs button below is the touch affordance. */
+    .stateHint {
+        display: none;
+    }
+    .projectsStateBar {
+        font-size: 0.68rem;
+    }
+}

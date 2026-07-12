@@ -495,6 +495,7 @@
 @media (max-width: 600px) {
     .hackathonsPortrait {
         grid-template-columns: repeat(2, 1fr);
+        gap: 0.75rem;
     }
     .landscapeCard {
         grid-template-columns: 1fr;
@@ -504,5 +505,29 @@
     }
     .certsGrid {
         grid-template-columns: 1fr;
+    }
+
+    /* At ~168px wide the org/team lines wrapped onto many lines and got sliced
+       off mid-sentence by the card's fixed height. Shrink the image, drop the
+       team credit (it's still on the featured cards), and let the rest breathe. */
+    .hackathonsPortrait .hackCard {
+        height: 260px;
+    }
+    .hackathonsPortrait .hackImageWrap {
+        height: 120px;
+    }
+    .hackathonsPortrait .hackTeam {
+        display: none;
+    }
+    .hackathonsPortrait .hackContent {
+        padding: 0.7rem 0.75rem;
+    }
+    .hackathonsPortrait .hackName {
+        font-size: 0.78rem;
+    }
+    .hackathonsPortrait .hackOrgSmall,
+    .hackathonsPortrait .hackOrg {
+        font-size: 0.58rem;
+        line-height: 1.4;
     }
 }
