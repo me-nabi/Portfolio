@@ -1,5 +1,3 @@
-/* FILE: css/base.css */
-
 :root {
     --bg: #080a05;
     --surface: #0d1109;
@@ -17,7 +15,8 @@
     --accent3: #eab308;
     --accent4: #ef4444;
     --text: #e8ede0;
-    --text-dim: #4a5240;
+    /* Lifted from #4a5240 — the old value failed WCAG AA against --bg */
+    --text-dim: #8d9a7e;
     --font-code: 'JetBrains Mono', monospace;
     --font-heading: 'Outfit', sans-serif;
 }
@@ -108,19 +107,53 @@ body {
 /* Section Styles */
 section {
     padding: 6rem 5%;
-    opacity: 0;
-    transform: translateY(30px);
-    transition: all 0.8s ease;
 }
 
-section.visible {
-    opacity: 1;
-    transform: translateY(0);
+/* The navbar is fixed, so anchor jumps would otherwise park a section's heading
+   underneath it. Offsets the scroll landing point by the navbar's height. */
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Vertical rhythm for the stacked content sections below the hero. */
+.page-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
 }
 
 .section-inner {
     max-width: 1200px;
     margin: 0 auto;
+}
+
+/* Scroll reveal — sections start hidden and fade up as they enter the viewport. */
+.section.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    will-change: opacity, transform;
+}
+
+.section.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .section.reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 .section-title {
@@ -143,6 +176,25 @@ section.visible {
     flex-wrap: wrap;
     gap: 1rem;
     margin-bottom: 3rem;
+}
+
+/* Plain-English heading on top, the codename as a legible alias beneath it —
+   a non-technical recruiter can scan the page, the metaphor still lands. */
+.section-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.section-heading .section-title {
+    margin-bottom: 0;
+}
+
+.section-alias {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--accent2);
+    letter-spacing: 0.02em;
 }
 
 .section-comment {

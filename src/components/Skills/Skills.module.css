@@ -1,0 +1,243 @@
+/* LAYOUT */
+.depsLayout {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+/* TERMINAL PANEL */
+.depsTerminal {
+    background: #0a0e08;
+    border: 1px solid rgba(34,197,94,0.2);
+    border-radius: 10px;
+    overflow: hidden;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    position: sticky;
+    top: 100px;
+    min-height: 520px;
+    max-height: 520px;
+}
+.depsTerminalBar {
+    background: #141a0f;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(34,197,94,0.12);
+}
+.termDot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.termDot.red    { background: #ff5f57; }
+.termDot.yellow { background: #febc2e; }
+.termDot.green  { background: #28c840; }
+.termTitle {
+    font-size: 0.65rem;
+    color: #4a5a3a;
+    margin-left: 6px;
+}
+.depsTerminalBody {
+    padding: 1.2rem;
+    max-height: 460px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow-y: auto;
+    scrollbar-width: none;
+}
+.depsTerminalBody::-webkit-scrollbar { 
+    display: none; 
+}
+
+/* Terminal line types */
+.termLine {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    line-height: 1.8;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.termLine.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+.termLine.cmd  { color: #e8ede0; }
+.termLine.info { color: #4a5a3a; }
+.termLine.ok   { color: #22c55e; }
+.termLine.pkg  { color: #f97316; }
+.termLine.warn { color: #eab308; }
+
+.termPrompt {
+    color: #22c55e;
+    margin-right: 4px;
+}
+.termCursor {
+    display: inline-block;
+    width: 7px;
+    height: 13px;
+    background: #22c55e;
+    animation: cursor-blink 0.8s step-end infinite;
+    vertical-align: middle;
+}
+@keyframes cursor-blink {
+    0%,100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.termReplayBtn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #2a3a20;
+    cursor: pointer;
+    margin-top: 0.8rem;
+    padding: 4px 0;
+    transition: color 0.2s;
+    opacity: 0;
+    animation: fadeIn 0.5s ease 0.3s forwards;
+    border: none;
+    background: transparent;
+}
+.termReplayBtn:hover {
+    color: #22c55e;
+}
+@keyframes fadeIn {
+    to { opacity: 1; }
+}
+
+/* Mini progress bar inside terminal */
+.termMiniBar {
+    display: inline-block;
+    font-size: 0.65rem;
+    color: #22c55e;
+    letter-spacing: -1px;
+}
+
+/* CONFIG PANEL */
+.depsConfig {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    max-height: 520px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(249,115,22,0.3) transparent;
+    border-radius: 0 0 8px 8px;
+    scroll-behavior: smooth;
+}
+.depsConfig::-webkit-scrollbar {
+    width: 4px;
+}
+.depsConfig::-webkit-scrollbar-thumb {
+    background: rgba(249,115,22,0.3);
+    border-radius: 2px;
+}
+.depsConfig::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.configFileHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 1rem;
+    background: #0f1a0c;
+    border: 1px solid rgba(34,197,94,0.15);
+    border-radius: 8px 8px 0 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    border-bottom: none;
+}
+.configFilename {
+    color: #f97316;
+}
+.configVersion {
+    color: #6f8159;
+}
+
+.configGroup {
+    background: var(--surface2);
+    border: 1px solid rgba(249,115,22,0.1);
+    border-top: none;
+    padding: 1rem 1.2rem;
+}
+.configGroup:last-child {
+    border-radius: 0 0 8px 8px;
+}
+
+.configGroupLabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    color: #8fa377;
+    margin-bottom: 0.7rem;
+    letter-spacing: 0.02em;
+}
+
+/* SKILL ROWS — rendered as requirements.txt lines: name, version, usage comment */
+.skillRow {
+    display: grid;
+    grid-template-columns: minmax(140px, auto) minmax(90px, auto) 1fr;
+    align-items: baseline;
+    gap: 10px;
+    padding: 5px 6px;
+    margin: 0 -6px;
+    border-radius: 4px;
+    cursor: default;
+    transition: background 0.15s ease;
+}
+.skillRow:hover {
+    background: rgba(249,115,22,0.06);
+}
+.skillRow:hover .skillName {
+    color: #f0ede0;
+}
+.skillRow:hover .skillUsage {
+    color: var(--accent);
+}
+.skillName {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    color: #c8d4b8;
+}
+.skillVer {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #6f8159;
+}
+.skillUsage {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: #5f7049;
+    transition: color 0.15s ease;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+    .depsLayout {
+        grid-template-columns: 280px 1fr;
+    }
+}
+@media (max-width: 768px) {
+    .depsLayout {
+        grid-template-columns: 1fr;
+    }
+    .depsTerminal {
+        position: static;
+        min-height: 250px;
+        max-height: 250px;
+    }
+    .skillRow {
+        grid-template-columns: 1fr;
+        gap: 2px;
+    }
+    .skillUsage {
+        white-space: normal;
+    }
+}

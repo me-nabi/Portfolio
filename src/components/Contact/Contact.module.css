@@ -1,0 +1,252 @@
+.contactInner {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.contactHeading h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 0.6rem;
+    line-height: 1.1;
+}
+
+.contactAccent {
+    color: var(--accent);
+}
+
+/* The codename, kept as a subtitle so the joke survives the plain heading. */
+.contactAlias {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent2);
+    margin-bottom: 2.5rem;
+}
+
+.contactCard {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.5rem;
+    text-align: left;
+}
+
+.contactTerminalLines {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.terminalLine {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    align-items: baseline;
+}
+
+.tPrompt { color: var(--accent); }
+.tKey { color: var(--accent2); }
+.tVal { color: var(--accent3); }
+.tText { color: var(--text-dim); }
+
+.contactForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1.4rem;
+    margin-bottom: 1.8rem;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.formLabel {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--accent2);
+}
+
+.formInput {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.85rem 1rem;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.formInput::placeholder { color: var(--text-dim); }
+
+.formInput:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(249,115,22,0.12);
+}
+
+.formTextarea {
+    resize: vertical;
+    min-height: 140px;
+}
+
+.formSubmit {
+    width: 100%;
+    padding: 1rem;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    color: #000;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+}
+
+.formSubmit:hover {
+    background: var(--accent-light);
+    box-shadow: 0 0 24px rgba(249,115,22,0.4);
+    transform: translateY(-1px);
+}
+
+.formSubmit:active { transform: translateY(0); }
+
+.formSubmit:disabled {
+    cursor: default;
+    opacity: 0.75;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Fallback when no form endpoint is configured — an <a> styled as the button */
+.formSubmitLink {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    box-sizing: border-box;
+}
+
+/* Spam honeypot. Positioned off-screen rather than display:none — bots skip
+   display:none fields, but happily fill this one in. */
+.honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.formStatus {
+    min-height: 1.2rem; /* reserved, so the card doesn't jump when a message appears */
+    margin-top: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text-dim);
+    text-align: center;
+    transition: color 0.2s;
+}
+
+.formStatus.statusOk    { color: var(--accent2); }
+.formStatus.statusError { color: var(--accent4); }
+
+.statusLink {
+    color: inherit;
+    text-decoration: underline;
+}
+
+.contactLinks {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+}
+
+.contactIconLink {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.contactIconLink svg {
+    color: #6b7a5a;
+    transition: color 0.2s;
+}
+
+.contactIconLink:hover svg {
+    color: var(--accent);
+}
+
+.contactEmailText {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.contactEmailText:hover {
+    color: var(--accent-light);
+    text-decoration: underline;
+}
+
+.contactDivider {
+    color: var(--text-dim);
+    margin: 0 0.25rem;
+}
+
+.contactIconLink:focus-visible,
+.contactEmailText:focus-visible,
+.contactIconBtn:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+.contactIconBtn {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+
+.contactIconBtn:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    box-shadow: 0 0 12px var(--glow);
+}
+
+@media (max-width: 768px) {
+    .contactCard { 
+        padding: 1.5rem; 
+    }
+    .contactHeading h2 { 
+        font-size: 2rem; 
+    }
+}

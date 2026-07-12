@@ -1,6 +1,4 @@
-/* FILE: css/navbar.css */
-
-nav {
+.nav {
     position: fixed;
     top: 0;
     left: 0;
@@ -13,7 +11,7 @@ nav {
     transition: all 0.3s ease;
 }
 
-nav.scrolled {
+.scrolled {
     background: rgba(13, 17, 9, 0.85);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border);
@@ -23,6 +21,7 @@ nav.scrolled {
     font-family: var(--font-code);
     font-size: 1.3rem;
     font-weight: 700;
+    text-decoration: none;
 }
 
 .logo .name {
@@ -33,14 +32,23 @@ nav.scrolled {
     color: var(--text);
 }
 
-.nav-links {
+.navLinks {
     display: flex;
-    gap: 2.5rem;
+    gap: 1.8rem;
     list-style: none;
     align-items: center;
 }
 
-.nav-links a {
+@media (max-width: 1150px) and (min-width: 769px) {
+    .navLinks {
+        gap: 1.1rem;
+    }
+    .navLinks a {
+        font-size: 0.82rem;
+    }
+}
+
+.navLinks a {
     color: var(--text-dim);
     text-decoration: none;
     font-size: 0.9rem;
@@ -48,31 +56,68 @@ nav.scrolled {
     position: relative;
 }
 
-.nav-links a:hover {
+.navLinks a:hover {
     color: var(--accent);
 }
 
-.nav-links a::before {
+.navLinks a:focus-visible,
+.hamburger:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.navLinks a::before {
     content: '// ';
     color: var(--text-dim);
 }
 
-.cta-btn {
-    padding: 0.6rem 1.5rem;
-    border: 2px solid var(--accent);
-    background: transparent;
+/* Scroll-spy: current section */
+.navLinks a.activeLink {
     color: var(--accent);
-    cursor: pointer;
-    font-family: var(--font-code);
-    font-size: 0.9rem;
-    transition: all 0.3s;
-    text-decoration: none;
-    display: inline-block;
 }
 
-.cta-btn:hover {
+.navLinks a.activeLink::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: 1px;
     background: var(--accent);
-    color: var(--bg);
+}
+
+/* Resume download — the only button in the nav; every other item is a plain link */
+.resumeBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--border-bright);
+    border-radius: 6px;
+    background: rgba(249, 115, 22, 0.06);
+    color: var(--accent) !important;
+    font-family: var(--font-code);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+/* The nav's global '// ' prefix reads as noise on a button with an icon. */
+.resumeBtn::before {
+    content: none !important;
+}
+
+.resumeBtn:hover {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px var(--glow);
+}
+
+.resumeBtn svg {
+    flex-shrink: 0;
 }
 
 .hamburger {
@@ -81,6 +126,9 @@ nav.scrolled {
     gap: 5px;
     cursor: pointer;
     z-index: 1001;
+    background: transparent;
+    border: none;
+    padding: 4px;
 }
 
 .hamburger span {
@@ -104,7 +152,7 @@ nav.scrolled {
 
 /* Mobile Responsive */
 @media (max-width: 768px) {
-    .nav-links {
+    .navLinks {
         position: fixed;
         top: 0;
         left: 0;
@@ -120,7 +168,7 @@ nav.scrolled {
         transition: transform 0.3s;
     }
 
-    .nav-links.active {
+    .navLinks.active {
         transform: translateX(0);
     }
 
