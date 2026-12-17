@@ -1,137 +1,126 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { achievementsData } from '../../data/achievements';
-// TODO: certifications UI — data lives in ../../data/achievements (certificationsData).
-// Re-enable the commented block at the bottom of this file once the certificate
-// links are real (they are currently placeholder "#" hrefs).
 import { useReveal } from '../../hooks/useReveal';
+import { CloseIcon } from '../Icons';
 import styles from './Achievements.module.css';
 
-const Achievements = () => {
-  const { ref, className } = useReveal();
-  const [showAllWins, setShowAllWins] = useState(false);
+const RANK_CLASS = { 1: styles.gold, 2: styles.silver, 3: styles.bronze };
 
-  // Collapsed shows the two headline wins; expanded shows everything at once,
-  // all rendered at the same size.
-  const visibleHackathons = showAllWins ? achievementsData : achievementsData.slice(0, 2);
-  const hiddenCount = achievementsData.length - 2;
+const Place = ({ win }) => (
+  <span className={`${styles.place} ${RANK_CLASS[win.rank] || ''}`}>{win.place}</span>
+);
+
+const PhotoButton = ({ win, className, onOpen }) => (
+  <button
+    type="button"
+    className={`${styles.photo} ${className || ''}`}
+    onClick={() => onOpen(win)}
+    aria-label={`View photo: ${win.name}, ${win.place}`}
+  >
+    <img
+      src={win.image}
+      alt={win.alt}
+      loading="lazy"
+      decoding="async"
+      className={win.fit === 'contain' ? styles.contain : undefined}
+    />
+    <Place win={win} />
+  </button>
+);
+
+const meta = (win) => [win.org, win.year].filter(Boolean).join(' · ');
+
+const Achievements = () => {
+  const { ref, revealClass } = useReveal({ threshold: 0.05 });
+  const [open, setOpen] = useState(null);
+  const dialogRef = useRef(null);
+
+  const featured = achievementsData.filter((a) => a.featured);
+  const rest = achievementsData.filter((a) => !a.featured);
+  const firsts = achievementsData.filter((a) => a.rank === 1).length;
+
+  useEffect(() => {
+    const d = dialogRef.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
 
   return (
-    <section id="arsenal" ref={ref} className={className}>
-        <div className="section-inner">
-            <div className="section-header-row">
-                <div className="section-heading">
-                    <h2 className="section-title">
-                        <span className="section-num">04.</span> Achievements
-                    </h2>
-                    <span className="section-alias">// eval_metrics</span>
-                </div>
-                <span className="section-comment">
-                    // verified achievements — runtime credentials
-                </span>
-            </div>
+    <section id="awards" className="section" aria-labelledby="awards-title">
+      <div ref={ref} className={`container ${revealClass}`}>
+        <header className="section-head">
+          <span className="section-index">05 / Awards</span>
+          <h2 id="awards-title" className="section-title">Awards</h2>
+          <p className="section-lede">
+            {achievementsData.length} podium finishes, {firsts} of them first place.
+          </p>
+        </header>
 
-            {/* HACKATHONS */}
-            <p className={styles.tierLabel} style={{ marginTop: '2rem', marginBottom: '1.5rem' }}>
-                Hackathons &amp; Wins
-            </p>
-            
-            {/* Collapsed: 2 featured landscape cards.
-                Expanded: every win in one uniform portrait grid — the featured
-                two included, so nothing is left oversized next to the rest. */}
-            <div className={showAllWins ? styles.hackathonsPortrait : styles.hackathonsLandscape}>
-                {visibleHackathons.map((hack) => {
-                  // Only a card with a real destination is a link. It used to
-                  // always be an <a>, falling back to href="#" with
-                  // target="_blank" — which reopened the site in a new tab.
-                  const Card = hack.link ? 'a' : 'div';
-                  const linkProps = hack.link
-                    ? { href: hack.link, target: '_blank', rel: 'noreferrer' }
-                    : {};
-
-                  return (
-                    <Card
-                      key={hack.id}
-                      {...linkProps}
-                      className={`${styles.hackCard} ${hack.link ? styles.hackCardLink : ''} ${showAllWins ? styles.portraitCard : styles.landscapeCard}`}
-                    >
-                        <div className={styles.hackImageWrap}>
-                            {hack.image ? (
-                                <img src={hack.image} alt={hack.alt || hack.name} loading="lazy" decoding="async" />
-                            ) : (
-                                <div className={styles.hackImgPlaceholder}>
-                                    <span className={styles.hackImgIcon}>🏆</span>
-                                    <span className={styles.hackImgLabel}>image_pending</span>
-                                </div>
-                            )}
-                            {/* One rank badge per card — this used to render up to three. */}
-                            <div className={`${styles.hackRankBadge} ${styles[hack.placeColor]}`}>{hack.place}</div>
-                        </div>
-                        <div className={styles.hackContent}>
-                            <div className={styles.hackContentTop}>
-                                <div className={styles.hackTitleRow}>
-                                    <span className={styles.hackTrophy}>{hack.trophy}</span>
-                                    <h4 className={styles.hackName}>{hack.name}</h4>
-                                </div>
-                                <span className={showAllWins ? styles.hackOrgSmall : styles.hackOrg}>
-                                    {hack.org || hack.orgSmall}
-                                </span>
-                                {hack.team && <span className={styles.hackTeam}>{hack.team}</span>}
-                                {hack.desc && <p className={styles.hackDesc}>{hack.desc}</p>}
-                                <div className={styles.hackTags}>
-                                    {(hack.tags || []).map((tag) => (
-                                        <span key={tag} className={styles.tag}>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </Card>
-                  );
-                })}
-            </div>
-
-            {/* Toggle Button */}
-            <div className={styles.winsMoreWrap}>
-                <button 
-                  className={styles.winsToggleBtn} 
-                  onClick={() => setShowAllWins(!showAllWins)}
-                >
-                    <span className={styles.togglePrompt}>&gt;</span> 
-                    {showAllWins ? 'collapse_logs()' : 'fetch_all_records()'}
-                    <span className={styles.winsCountBadge}>{showAllWins ? '-' : `+${hiddenCount}`}</span>
-                </button>
-            </div>
-
-            {/* ─────────────────────────────────────────────────────────────
-              CERTIFICATIONS — parked for now, switch on later.
-
-              To enable:
-                1. Add real `link` values in data/achievements.js
-                   (they are all "#" placeholders right now).
-                2. Re-add `certificationsData` to the import at the top.
-                3. Uncomment the block below.
-
-            <p className={styles.tierLabel} style={{ marginTop: '3rem', marginBottom: '1.5rem' }}>
-                // certifications[]
-            </p>
-
-            <div className={styles.certGrid}>
-                {certificationsData.map((cert) => (
-                    <a
-                      key={cert.name}
-                      href={cert.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      className={styles.certCard}
-                    >
-                        <span className={styles.certIssuer}>{cert.issuer}</span>
-                        <span className={styles.certName}>{cert.name}</span>
-                        <span className={styles.certYear}>{cert.year}</span>
-                    </a>
-                ))}
-            </div>
-            ───────────────────────────────────────────────────────────── */}
-
+        <div className={styles.featured}>
+          {featured.map((win) => (
+            <article key={win.id} className={styles.feature}>
+              <PhotoButton win={win} className={styles.featurePhoto} onOpen={setOpen} />
+              <div className={styles.featureBody}>
+                <p className={styles.meta}>{meta(win)}</p>
+                <h3 className={styles.featureTitle}>{win.name}</h3>
+                {win.placeNote && <p className={styles.placeNote}>{win.placeNote}</p>}
+                {win.desc && <p className={styles.desc}>{win.desc}</p>}
+                {win.tags && (
+                  <div className="tag-list">
+                    {win.tags.map((t) => (
+                      <span key={t} className="tag">{t}</span>
+                    ))}
+                  </div>
+                )}
+                {win.team && <p className={styles.team}>Team: {win.team}</p>}
+              </div>
+            </article>
+          ))}
         </div>
+
+        <ul className={styles.grid}>
+          {rest.map((win) => (
+            <li key={win.id} className={styles.tile}>
+              <PhotoButton win={win} onOpen={setOpen} />
+              <div className={styles.tileBody}>
+                <h3 className={styles.tileTitle}>{win.name}</h3>
+                <p className={styles.meta}>{meta(win)}</p>
+                {win.desc && <p className={styles.tileDesc}>{win.desc}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <dialog
+        ref={dialogRef}
+        className={styles.lightbox}
+        onClose={() => setOpen(null)}
+        onClick={(e) => {
+          // Clicking the backdrop (the dialog element itself) closes it.
+          if (e.target === e.currentTarget) setOpen(null);
+        }}
+        aria-label={open ? `${open.name}, ${open.place}` : 'Photo'}
+      >
+        {open && (
+          <figure className={styles.lbFigure}>
+            <img src={open.image} alt={open.alt} />
+            <figcaption>
+              <span>
+                <strong>{open.name}</strong> · {open.place}
+              </span>
+              <span className={styles.lbMeta}>
+                {meta(open)}
+                {open.team ? ` · ${open.team}` : ''}
+              </span>
+            </figcaption>
+            <button type="button" className={styles.lbClose} onClick={() => setOpen(null)} aria-label="Close photo">
+              <CloseIcon size={20} />
+            </button>
+          </figure>
+        )}
+      </dialog>
     </section>
   );
 };

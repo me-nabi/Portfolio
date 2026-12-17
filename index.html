@@ -2,58 +2,98 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080a05" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f6f4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c0c0d" media="(prefers-color-scheme: dark)" />
 
-    <!-- Square, tightly-cropped icons. The old favicon was the raw 1024x1536
-         logo (2.2MB), which the browser letterboxed into the square tab slot —
-         so the mark rendered tiny. -->
+    <!-- Set the theme before first paint so the page never flashes the wrong one.
+         Order: saved choice → OS preference → light. -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var dark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
+
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
-    <title>ME Nabi</title>
+    <title>Md Ehtasham Nabi</title>
     <meta
       name="description"
-      content="AI Engineer building production document-intelligence pipelines, RAG systems, and autonomous robotics. ISRO alum, e-Yantra AIR 3 of 400+ teams, patent filed for Project ARIA."
+      content="AI engineer working across AI, computer vision and physical AI: robot-learning policies, detection and tracking, and LLM systems in production. e-Yantra AIR 3 (IIT Bombay), ex-ISRO URSC intern."
     />
     <meta name="author" content="Md Ehtasham Nabi" />
     <link rel="canonical" href="https://me-nabi.vercel.app/" />
 
-    <!-- Open Graph — controls the preview card on LinkedIn, WhatsApp, Slack -->
+    <!-- Open Graph: the preview card on LinkedIn, WhatsApp, Slack -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://me-nabi.vercel.app/" />
-    <meta property="og:title" content="Md Ehtasham Nabi — AI Engineer" />
+    <meta property="og:title" content="Md Ehtasham Nabi" />
     <meta
       property="og:description"
-      content="AI Engineer building production document-intelligence pipelines, RAG systems, and autonomous robotics. ISRO alum, e-Yantra AIR 3 of 400+ teams, patent filed for Project ARIA."
+      content="AI engineer: robot-learning policies, perception pipelines and LLM systems in production. e-Yantra AIR 3, ex-ISRO URSC."
     />
     <meta property="og:image" content="https://me-nabi.vercel.app/images/og-preview.jpg" />
-    <meta property="og:image:alt" content="Md Ehtasham Nabi — AI Engineer portfolio" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Md Ehtasham Nabi, AI, Computer Vision and Physical AI engineer" />
     <meta property="og:site_name" content="Md Ehtasham Nabi" />
 
     <!-- Twitter/X -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@MdEhtashamNabi" />
     <meta name="twitter:creator" content="@MdEhtashamNabi" />
-    <meta name="twitter:title" content="Md Ehtasham Nabi — AI Engineer" />
+    <meta name="twitter:title" content="Md Ehtasham Nabi" />
     <meta
       name="twitter:description"
-      content="AI Engineer building production document-intelligence pipelines, RAG systems, and autonomous robotics. ISRO alum, e-Yantra AIR 3 of 400+ teams, patent filed for Project ARIA."
+      content="AI engineer: robot-learning policies, perception pipelines and LLM systems in production."
     />
     <meta name="twitter:image" content="https://me-nabi.vercel.app/images/og-preview.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Md Ehtasham Nabi",
+        "jobTitle": "AI Engineer: AI, Computer Vision & Physical AI",
+        "url": "https://me-nabi.vercel.app/",
+        "address": { "@type": "PostalAddress", "addressLocality": "Bengaluru", "addressCountry": "IN" },
+        "alumniOf": "MVJ College of Engineering",
+        "knowsAbout": ["Computer Vision", "Robot Learning", "Vision-Language-Action Models", "Object Detection", "Multi-Object Tracking", "Retrieval-Augmented Generation", "LLM Fine-Tuning"],
+        "sameAs": [
+          "https://github.com/me-nabi",
+          "https://www.linkedin.com/in/menabi",
+          "https://huggingface.co/me-nabi",
+          "https://x.com/MdEhtashamNabi"
+        ]
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
       rel="stylesheet"
     />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <p style="padding:2rem;font-family:sans-serif">
+        Md Ehtasham Nabi, AI engineer (computer vision, robot learning, applied AI).
+        GitHub: https://github.com/me-nabi · LinkedIn: https://www.linkedin.com/in/menabi
+      </p>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

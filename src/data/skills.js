@@ -1,55 +1,61 @@
-// Skills are listed as dependencies with the work that proves them.
-// `usage` is the evidence column — keep every entry traceable to a real
-// project or role. Leave it undefined rather than inventing one.
+// Skills grouped by area. `where` is the evidence: the project or role that
+// used it. Leave it out rather than inventing one.
 export const skillsData = [
   {
-    groupLabel: "# [languages]",
-    skills: [
-      { name: "python", ver: ">=3.10", usage: "every project below" },
-      { name: "sql", ver: "mysql / sqlite", usage: "Student DBMS, PathFlow AI" },
-      { name: "java", ver: ">=17" },
-      { name: "cpp", ver: ">=17" }
-    ]
+    id: 'perception',
+    title: 'Computer Vision',
+    track: 'vision',
+    items: [
+      { name: 'OpenCV', where: 'Niti Vahan lanes & signs, Health Card Splitter, ARIA' },
+      { name: 'YOLOv11 / Ultralytics', where: 'CV pipeline, sim-to-real study' },
+      { name: 'ByteTrack · OSNet Re-ID', where: 'CV pipeline' },
+      { name: 'Detection post-processing & tracking', where: 'VisionGuard' },
+      { name: 'ArUco pose estimation', where: 'Niti Vahan parking, e-Yantra, ARIA' },
+      { name: 'OCR: DocTR, Tesseract, LayoutParser', where: 'SmartEnsure (98% in production), MediScan' },
+      { name: 'Face & gaze analysis (MediaPipe)', where: 'Ksham proctoring' },
+      { name: 'Synthetic data: Blender, domain randomisation', where: 'sim-to-real study' },
+    ],
   },
   {
-    groupLabel: "# [generative_ai_and_nlp]",
-    skills: [
-      { name: "langchain / langgraph", ver: ">=0.1.0", usage: "RAG system, WhatsApp agent @ Rootz" },
-      { name: "rag / vector-search", ver: ">=2.0", usage: "Legal AI Navigator, DocVision AI" },
-      { name: "llm-app-development", ver: "latest", usage: "Mail-Buddy, Legal AI Navigator, ARIA" },
-      { name: "embeddings / chunking", ver: ">=1.0", usage: "DocVision AI" },
-      { name: "faiss / chroma", ver: ">=0.4", usage: "DocVision AI" },
-      { name: "prompt-engineering", ver: "latest", usage: "Mail-Buddy, ARIA voice pipeline" }
-    ]
+    id: 'robotics',
+    title: 'Physical AI',
+    track: 'physical',
+    items: [
+      { name: 'Vision-language-action policies (SmolVLA)', where: 'Unified VLA, SmolVLA × LIBERO' },
+      { name: 'Imitation learning · LeRobot', where: '3,102-run dataset, recovery demos' },
+      { name: 'MuJoCo · robosuite · LIBERO', where: 'Unified VLA, SmolVLA × LIBERO' },
+      { name: 'CoppeliaSim', where: 'Niti Vahan (eYRC 2026-27 theme, self-study)' },
+      { name: 'ROS 2 · Gazebo · RViz2', where: 'ARIA, e-Yantra' },
+      { name: 'Control: Ackermann, Stanley, path tracking', where: 'Niti Vahan' },
+      { name: 'Coverage path planning', where: 'PathFlow' },
+    ],
   },
   {
-    groupLabel: "# [computer_vision_and_ocr]",
-    skills: [
-      { name: "tesseract / doctr", ver: ">=1.0", usage: "98% accuracy in production — SmartEnsure" },
-      { name: "opencv", ver: ">=4.8", usage: "Project ARIA, e-Yantra, MediScan AI" },
-      { name: "layoutparser", ver: ">=0.3", usage: "MediScan AI" },
-      { name: "structured-data-extraction", ver: ">=1.0", usage: "insurance-card pipelines @ Rootz" },
-      { name: "aruco / localization", ver: ">=4.8", usage: "Project ARIA, e-Yantra (AIR 3)" }
-    ]
+    id: 'ml',
+    title: 'AI & LLMs',
+    track: 'applied',
+    items: [
+      { name: 'PyTorch', where: 'every model trained here' },
+      { name: 'Hugging Face Transformers & Hub', where: '10 models, 3 datasets published' },
+      { name: 'LoRA / QLoRA fine-tuning', where: 'HindiKrishi (Qwen 2.5 3B), VLA vision LoRA' },
+      { name: 'RAG · FAISS / Chroma', where: 'DocVision, vectorless legal RAG' },
+      { name: 'LangChain · LangGraph agents', where: 'SmartEnsure, Agentic RAG' },
+      { name: 'LLM evaluation (LLM-as-judge)', where: 'AuditLM' },
+      { name: 'Speech: Whisper', where: 'ARIA, SmolVLA voice demo' },
+    ],
   },
   {
-    groupLabel: "# [backend_and_infra]",
-    skills: [
-      { name: "fastapi", ver: ">=0.100", usage: "Legal AI Navigator, MediScan, PathFlow" },
-      { name: "restful-apis", ver: ">=1.0", usage: "WhatsApp Business API @ Rootz" },
-      { name: "aws", ver: "cloud-practitioner", usage: "OCR infra @ Rootz" },
-      { name: "docker", ver: ">=24.0", usage: "containerised telemetry system @ ISRO" },
-      { name: "ai-pipeline-design", ver: ">=1.0", usage: "Rootz, Project ARIA" }
-    ]
+    id: 'eng',
+    title: 'Engineering',
+    track: null,
+    items: [
+      { name: 'Python · C++ · Java · JavaScript · SQL' },
+      { name: 'FastAPI · REST', where: 'SmartEnsure, MediScan, PathFlow' },
+      { name: 'Docker', where: 'ISRO telemetry system' },
+      { name: 'AWS S3 / SQS', where: 'SmartEnsure pipelines' },
+      { name: 'GPU training: H100, A100, Kaggle T4', where: 'VLA, HindiKrishi, SmolVLA' },
+      { name: 'Streamlit · Gradio', where: 'demos and dashboards' },
+      { name: 'Linux · Git' },
+    ],
   },
-  {
-    groupLabel: "# [ml_foundations]",
-    skills: [
-      { name: "pytorch", ver: ">=2.1" },
-      { name: "transformers", ver: ">=4.0", usage: "Whisper (22 languages) — Project ARIA" },
-      { name: "pandas / numpy", ver: ">=2.0" },
-      { name: "supervised-learning", ver: ">=1.0" },
-      { name: "neural-networks", ver: ">=1.0" }
-    ]
-  }
 ];

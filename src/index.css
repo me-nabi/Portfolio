@@ -1,213 +1,362 @@
-:root {
-    --bg: #080a05;
-    --surface: #0d1109;
-    --surface2: #121a0f;
-    --surface3: #171f12;
-    --border: rgba(249,115,22,0.15);
-    --border-bright: rgba(249,115,22,0.4);
-    --glow: rgba(249,115,22,0.25);
-    --glow2: rgba(34,197,94,0.2);
-    --accent: #f97316;
-    --accent-dark: #ea580c;
-    --accent-light: #fb923c;
-    --accent2: #22c55e;
-    --accent2-dark: #16a34a;
-    --accent3: #eab308;
-    --accent4: #ef4444;
-    --text: #e8ede0;
-    /* Lifted from #4a5240 — the old value failed WCAG AA against --bg */
-    --text-dim: #8d9a7e;
-    --font-code: 'JetBrains Mono', monospace;
-    --font-heading: 'Outfit', sans-serif;
+/* ─────────────────────────────────────────────────────────────────────────
+   Design tokens
+   Neutral and quiet, like the sites of the robotics labs this work sits next
+   to: graphite or off-white, one strong grotesk (Host Grotesk), a mono only
+   for numbers and small labels. Colour is reserved for meaning: each of the
+   three areas has its own dot colour (AI amber, vision green, physical blue),
+   and the hero animation uses the same three for its three stages.
+   Every text colour passes WCAG AA (>= 4.5:1) on --paper and --card.
+   ───────────────────────────────────────────────────────────────────────── */
+:root,
+:root[data-theme='light'] {
+    --paper: #f6f6f4;
+    --paper-2: #ecece9;
+    --card: #ffffff;
+    --ink: #0f0f11;
+    --ink-2: #47474c;
+    --ink-3: #66666b;
+    --rule: #e1e1dd;
+    --rule-strong: #c6c6c1;
+    --accent: #2453d6;
+    --accent-hover: #1a43b8;
+    --on-accent: #ffffff;
+    --accent-soft: rgba(36, 83, 214, 0.08);
+    --c-ai: #a86a00;
+    --c-vision: #1f7a4a;
+    --c-physical: #2453d6;
+    --ok: #1f7a4a;
+    --ok-soft: rgba(31, 122, 74, 0.1);
+    --danger: #b4302a;
+    --gold: #8a6212;
+    --bronze: #8f4f24;
+    --shadow: 0 1px 2px rgba(15, 15, 17, 0.04), 0 12px 32px -16px rgba(15, 15, 17, 0.16);
+    --grid-line: rgba(15, 15, 17, 0.05);
+    color-scheme: light;
 }
 
-* {
+:root[data-theme='dark'] {
+    --paper: #0c0c0d;
+    --paper-2: #121214;
+    --card: #161618;
+    --ink: #f2f2ef;
+    --ink-2: #b6b6b1;
+    --ink-3: #8c8c88;
+    --rule: #232326;
+    --rule-strong: #38383c;
+    --accent: #7a9cff;
+    --accent-hover: #9bb5ff;
+    --on-accent: #0c0c0d;
+    --accent-soft: rgba(122, 156, 255, 0.1);
+    --c-ai: #e2a336;
+    --c-vision: #52c08a;
+    --c-physical: #7a9cff;
+    --ok: #52c08a;
+    --ok-soft: rgba(82, 192, 138, 0.12);
+    --danger: #ff7b6e;
+    --gold: #d9a441;
+    --bronze: #d08a5a;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 16px 40px -20px rgba(0, 0, 0, 0.8);
+    --grid-line: rgba(242, 242, 239, 0.035);
+    color-scheme: dark;
+}
+
+:root {
+    --font-sans: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Host Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'DM Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+    --container: 1180px;
+    --gutter: clamp(1.1rem, 4vw, 2.5rem);
+    --nav-h: 64px;
+    --radius: 10px;
+    --radius-lg: 16px;
+    --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ── Reset ───────────────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
 }
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
-    font-family: var(--font-code);
-    background: var(--bg);
-    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 1rem;
     line-height: 1.6;
+    background: var(--paper);
+    color: var(--ink);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-::-webkit-scrollbar {
-    width: 8px;
+img,
+video,
+canvas,
+svg {
+    display: block;
+    max-width: 100%;
 }
 
-::-webkit-scrollbar-track {
-    background: var(--surface);
+a {
+    color: inherit;
 }
 
-::-webkit-scrollbar-thumb {
+button {
+    font: inherit;
+    color: inherit;
+}
+
+ul,
+ol {
+    list-style: none;
+}
+
+::selection {
     background: var(--accent);
-    border-radius: 4px;
+    color: var(--on-accent);
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
 }
 
-@keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(249,115,22,0.7); }
-    50% { opacity: 0.7; box-shadow: 0 0 0 10px rgba(249,115,22,0); }
+/* Visually hidden but still read by screen readers. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
 }
 
-@keyframes pulse-border {
-    0%, 100% { box-shadow: 0 0 4px rgba(249,115,22,0.3); }
-    50% { box-shadow: 0 0 14px rgba(249,115,22,0.7); }
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100px;
+    z-index: 2000;
+    padding: 0.6rem 1rem;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    text-decoration: none;
+    border-radius: var(--radius);
 }
 
-@keyframes fadeInUpBtn {
-    from {
-        opacity: 0;
-        transform: translate(-50%, 20px);
-    }
-    to {
-        opacity: 1;
-        transform: translate(-50%, 0);
-    }
+.skip-link:focus {
+    top: 0.75rem;
 }
 
-@keyframes borderPulse {
-    0%, 100% {
-        box-shadow: 0 0 0 rgba(249,115,22,0);
-    }
-    50% {
-        box-shadow: 0 0 15px rgba(249,115,22,0.4);
-    }
-}
-
-@keyframes slideUp {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Section Styles */
-section {
-    padding: 6rem 5%;
-}
-
-/* The navbar is fixed, so anchor jumps would otherwise park a section's heading
-   underneath it. Offsets the scroll landing point by the navbar's height. */
-section[id] {
-    scroll-margin-top: 100px;
-}
-
-/* Vertical rhythm for the stacked content sections below the hero. */
-.page-stack {
-    display: flex;
-    flex-direction: column;
-    gap: 4rem;
-}
-
-.section-inner {
-    max-width: 1200px;
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.container {
+    width: 100%;
+    max-width: calc(var(--container) + var(--gutter) * 2);
     margin: 0 auto;
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
 }
 
-/* Scroll reveal — sections start hidden and fade up as they enter the viewport. */
-.section.reveal {
+.section {
+    padding: clamp(4rem, 9vw, 7rem) 0;
+    border-top: 1px solid var(--rule);
+}
+
+/* Anything an anchor can land on clears the fixed navbar. */
+[id] {
+    scroll-margin-top: calc(var(--nav-h) + env(safe-area-inset-top) + 16px);
+}
+
+/* ── Section header ──────────────────────────────────────────────────────
+   A small label ("Projects"), the title, and an optional one-line lede. */
+.section-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    max-width: 720px;
+}
+
+.section-index {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--ink-3);
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(1.9rem, 4.6vw, 2.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    color: var(--ink);
+}
+
+.section-lede {
+    font-size: clamp(1rem, 1.5vw, 1.08rem);
+    color: var(--ink-2);
+    max-width: 60ch;
+}
+
+/* ── Shared atoms ────────────────────────────────────────────────────── */
+.mono {
+    font-family: var(--font-mono);
+}
+
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: transparent;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--ink-2);
+    white-space: nowrap;
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+/* Area labels: a coloured dot plus the name. */
+.track {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--ink-2);
+}
+
+.track::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--dot, var(--ink-3));
+}
+
+.track[data-track='applied'] { --dot: var(--c-ai); }
+.track[data-track='vision'] { --dot: var(--c-vision); }
+.track[data-track='physical'] { --dot: var(--c-physical); }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.65rem 1.25rem;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease);
+}
+
+.btn:active {
+    transform: translateY(1px);
+}
+
+.btn-primary {
+    background: var(--ink);
+    color: var(--paper);
+}
+
+.btn-primary:hover {
+    background: var(--ink-2);
+    border-color: var(--ink-2);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--rule-strong);
+}
+
+.btn-ghost:hover {
+    border-color: var(--ink);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--rule-strong);
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.text-link:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+/* ── Scroll reveal ──────────────────────────────────────────────────── */
+.reveal {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-    will-change: opacity, transform;
+    transform: translateY(18px);
+    transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
 }
 
-.section.reveal.is-visible {
+.reveal.is-visible {
     opacity: 1;
     transform: none;
 }
 
+/* No JS-driven reveal for people who asked for less motion. */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
     *,
     *::before,
     *::after {
         animation-duration: 0.001ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.001ms !important;
-        scroll-behavior: auto !important;
     }
 
-    .section.reveal {
+    .reveal {
         opacity: 1;
         transform: none;
     }
 }
 
-.section-title {
-    font-family: var(--font-heading);
-    font-size: clamp(2rem, 5vw, 3rem);
-    margin-bottom: 1rem;
-    font-weight: 700;
-    color: var(--text);
+/* Keep the page still behind an open modal (the award photo viewer). */
+html:has(dialog[open]) {
+    overflow: hidden;
 }
 
-.section-num {
-    color: var(--accent2);
-    margin-right: 0.5rem;
-}
-
-.section-header-row {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 1rem;
-    margin-bottom: 3rem;
-}
-
-/* Plain-English heading on top, the codename as a legible alias beneath it —
-   a non-technical recruiter can scan the page, the metaphor still lands. */
-.section-heading {
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.section-heading .section-title {
-    margin-bottom: 0;
-}
-
-.section-alias {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--accent2);
-    letter-spacing: 0.02em;
-}
-
-.section-comment {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.8rem;
-    color: var(--text-dim);
-}
-
-/* Footer */
-footer {
-    padding: 3rem 5%;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 0.9rem;
-}

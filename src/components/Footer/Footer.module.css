@@ -1,7 +1,61 @@
 .footer {
-    padding: 3rem 5%;
-    text-align: center;
-    border-top: 1px solid var(--border);
-    color: var(--text-dim);
-    font-size: 0.9rem;
+    padding: 2.5rem 0 calc(2.5rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--rule);
+    background: var(--paper-2);
+}
+
+.inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1.25rem 2rem;
+    align-items: center;
+}
+
+.sig {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.name {
+    font-weight: 600;
+    color: var(--ink);
+}
+
+.role {
+    font-size: 0.82rem;
+    color: var(--ink-3);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+}
+
+.links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    font-size: 0.88rem;
+    color: var(--ink-2);
+    text-decoration: none;
+}
+
+.links a:hover {
+    color: var(--ink);
+}
+
+.copy {
+    grid-column: 1 / -1;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.8rem;
+    color: var(--ink-3);
+}
+
+@media (max-width: 760px) {
+    .inner {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
